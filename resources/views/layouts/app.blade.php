@@ -19,5 +19,6 @@
 
     <script>window.SITE = @json(['whatsapp' => config('site.whatsapp')]);</script>
     <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}"></script>
+    <script src="{{ asset('js/extras.js') }}?v={{ filemtime(public_path('js/extras.js')) }}"></script>
   </body>
 </html>
