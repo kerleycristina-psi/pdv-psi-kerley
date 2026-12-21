@@ -24,6 +24,10 @@
       </div>
       <figure class="hero-img">
         <img src="{{ asset('assets/kerley-cristina.jpg') }}" alt="Kerley Cristina sorrindo, de blusa clara e brincos dourados, em um ambiente claro" width="1086" height="1448" fetchpriority="high" />
+        <span class="hero-seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="seal-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#seal-path" textLength="285" lengthAdjust="spacing">psicoterapia online · para mulheres ·</textPath></text></svg>
+          <span class="seal-mid"><b>11</b><small>anos</small></span>
+        </span>
         <figcaption class="hero-badge">
           <b>Kerley Cristina</b>
           Psicóloga clínica · CRP 01/19.955

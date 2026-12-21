@@ -1,7 +1,6 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#" data-goto="inicio" aria-label="Kerley Cristina, ir para o início">
-      <img class="brand-photo" src="{{ asset('assets/kerley-cristina.jpg') }}" alt="" width="48" height="48" />
       <span class="brand-text">
         <b>Kerley Cristina</b>
         <small>psicóloga clínica · CRP 01/19.955</small>
