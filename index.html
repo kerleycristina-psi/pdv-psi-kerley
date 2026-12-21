@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>document.documentElement.classList.add("js");</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png" />
+    <link rel="apple-touch-icon" href="assets/logo-180.png" />
+    <meta name="theme-color" content="#fbf5ec" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kerley Cristina · Psicóloga clínica" />
+    <meta property="og:description" content="Psicoterapia online para mulheres que dão conta de tudo por fora, mas perderam contato com quem são por dentro." />
+    <meta property="og:image" content="https://pdv-psi-kerley.vercel.app/assets/compartilhar.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <title>Kerley Cristina · Psicóloga clínica</title>
+    <meta name="description" content="Psicoterapia online para mulheres que dão conta de tudo por fora, mas perderam contato com quem são por dentro. Kerley Cristina, psicóloga clínica, CRP 01/19.955." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbf5ec;
+        --surface: #fffdf8;
+        --tint: #f3e6d8;
+        --tint-2: #f8efe2;
+        --ink: #3e2a1e;
+        --muted: #7a6252;
+        --accent: #a85a32;
+        --accent-soft: #c67a4e;
+        --accent-ink: #fff8f1;
+        --sage: #6f7f5e;
+        --sage-tint: #e9ecdf;
+        --gold: #b08d4f;
+        --line: #eadbc8;
+        --shadow: 0 18px 44px rgba(90, 58, 40, 0.12);
+        --radius: 22px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221711;
+          --surface: #2d1e15;
+          --tint: #3a281b;
+          --tint-2: #332218;
+          --ink: #f3e6d8;
+          --muted: #cdb49f;
+          --accent: #df9c6b;
+          --accent-soft: #c67a4e;
+          --accent-ink: #2a1a10;
+          --sage: #a9b894;
+          --sage-tint: #333b29;
+          --gold: #c9a86a;
+          --line: #4a3424;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 400;
+        line-height: 1.55;
+        padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 860px) { body { padding-bottom: 0; } }
+      h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.08; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+      /* ---------- header ---------- */
+      header.top {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .top-in { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+      .brand { display: flex; align-items: center; gap: 12px; line-height: 1.15; margin-right: auto; text-decoration: none; min-width: 0; }
+      .brand-photo {
+        width: 48px; height: 48px; flex: none; border-radius: 50%;
+        object-fit: cover; object-position: 50% 16%;
+        border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line);
+      }
+      .brand-text { display: flex; flex-direction: column; min-width: 0; }
+      .brand b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+      .brand small { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; white-space: nowrap; }
+      nav.desk { display: none; gap: 4px; }
+      @media (min-width: 860px) { nav.desk { display: flex; } }
+      nav.desk button {
+        border: 0; background: transparent; color: var(--muted);
+        padding: 10px 14px; border-radius: 999px; font-size: 0.98rem; min-height: 44px;
+      }
+      nav.desk button:hover { color: var(--ink); background: var(--tint-2); }
+      nav.desk button[aria-current="page"] { color: var(--accent); background: var(--tint); font-weight: 500; }
+      .ig-pill {
+        display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+        border: 1px solid var(--line); background: var(--surface);
+        padding: 9px 14px; border-radius: 999px; font-size: 0.9rem; min-height: 44px; white-space: nowrap;
+      }
+      .ig-pill:hover { border-color: var(--accent-soft); color: var(--accent); }
+      @media (max-width: 520px) {
+        .ig-pill span { display: none; } .ig-pill { padding: 9px 12px; }
+        .brand { gap: 10px; }
+        .brand-photo { width: 42px; height: 42px; }
+        .brand b { font-size: 1.25rem; }
+        .brand small { font-size: 0.7rem; }
+      }
+
+      /* ---------- bottom nav (app feel on phones) ---------- */
+      nav.tabs {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      @media (min-width: 860px) { nav.tabs { display: none; } }
+      nav.tabs button {
+        border: 0; background: transparent; color: var(--muted);
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 9px 2px 7px; font-size: 0.72rem; letter-spacing: 0.02em; min-height: 56px;
+      }
+      nav.tabs button svg { width: 23px; height: 23px; }
+      nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+      /* ---------- generic ---------- */
+      .view { display: none; }
+      .view.active { display: block; animation: rise 0.28s ease both; }
+      @keyframes rise { from { opacity: 0.35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      section { padding: 44px 0; }
+      .kicker { font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+      h2.title { font-size: clamp(2rem, 5.4vw, 3.1rem); max-width: 16ch; }
+      h2.title em, h1 em { font-style: italic; color: var(--accent); }
+      .lead { color: var(--muted); font-size: 1.08rem; max-width: 56ch; margin-top: 16px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        border-radius: 999px; padding: 14px 26px; min-height: 52px;
+        font-size: 1rem; font-weight: 500; text-decoration: none; border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn.primary { background: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { background: var(--accent-soft); }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn.ghost:hover { border-color: var(--accent-soft); color: var(--accent); }
+      .btn.whats { background: #1f7a54; color: #ffffff; }
+      .btn.whats:hover { background: #279668; }
+      .wa-pill { color: #1f7a54; }
+      @media (prefers-color-scheme: dark) { .wa-pill { color: #7fc8a4; } }
+      .btn.small { padding: 10px 20px; min-height: 46px; font-size: 0.95rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        font-size: 0.86rem; color: var(--muted); border: 1px solid var(--line);
+        background: var(--surface); border-radius: 999px; padding: 6px 14px;
+      }
+      .note { font-size: 0.9rem; color: var(--muted); }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px;
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 34px 0 20px; }
+      .hero-grid { display: grid; gap: 34px; align-items: center; }
+      @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 56px; } .hero { padding: 64px 0 36px; } }
+      .hero h1 { font-size: clamp(2.7rem, 8.6vw, 4.6rem); letter-spacing: -0.01em; }
+      .hero .sub { margin-top: 20px; font-size: 1.13rem; color: var(--muted); max-width: 50ch; }
+      .hero .sub strong { color: var(--ink); font-weight: 500; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .hero .chips { margin-top: 26px; }
+      .hero-img { position: relative; width: min(100%, 400px); margin: 0 auto; }
+      .hero-img img {
+        width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%;
+        border-radius: 999px 999px 26px 26px; box-shadow: var(--shadow);
+      }
+      @media (max-width: 859px) {
+        .hero-img { width: min(82vw, 340px); }
+      }
+      .hero-badge {
+        position: absolute; left: 16px; bottom: 16px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px;
+        font-size: 0.9rem; line-height: 1.35; max-width: 78%;
+      }
+      .hero-badge b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.12rem; display: block; }
+
+      /* ---------- start list ---------- */
+      .start-list { margin-top: 30px; border-top: 1px solid var(--line); }
+      .start-row {
+        width: 100%; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 16px;
+        text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+        padding: 20px 6px; color: var(--ink); min-height: 72px;
+      }
+      .start-row:hover { background: var(--tint-2); }
+      .start-row .num { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--gold); }
+      .start-row h3 { font-size: 1.5rem; }
+      .start-row p { color: var(--muted); font-size: 0.97rem; margin-top: 2px; }
+      .start-row .arrow { font-size: 1.3rem; color: var(--accent); }
+      .tag-free { color: var(--sage); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+      /* ---------- about / movements ---------- */
+      .about-grid { display: grid; gap: 30px; }
+      @media (min-width: 860px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 56px; } }
+      .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      .facts li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .facts li span:first-child { color: var(--muted); }
+      .facts li span:last-child { font-weight: 500; text-align: right; }
+      .moves { display: grid; gap: 16px; margin-top: 30px; }
+      @media (min-width: 760px) { .moves { grid-template-columns: repeat(3, 1fr); } }
+      .move { background: var(--tint-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .move .n { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }
+      .move h3 { font-size: 1.6rem; margin: 6px 0 8px; }
+      .move p { color: var(--muted); font-size: 0.98rem; }
+
+      /* ---------- faq ---------- */
+      .faq { margin-top: 28px; display: grid; gap: 12px; max-width: 820px; }
+      .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 22px; }
+      .faq summary { cursor: pointer; font-weight: 500; font-size: 1.05rem; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 52px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+      .faq details[open] summary::after { content: "–"; }
+      .faq details p { color: var(--muted); padding-bottom: 18px; }
+
+      /* ---------- UX: foco visível, formulário primeiro no celular, lista "em breve" ---------- */
+      a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
+      @media (max-width: 899px) { .form-grid > .form-first { order: -1; } }
+      @media (max-width: 520px) {
+        .soon-row h3 { flex: 1 1 100%; margin-right: 0; }
+        .soon-row .btn { margin-left: auto; }
+      }
+      .saved-note { font-size: 0.85rem; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+      /* ---------- forms ---------- */
+      .form-grid { display: grid; gap: 30px; margin-top: 32px; align-items: start; }
+      @media (min-width: 900px) { .form-grid { grid-template-columns: 0.9fr 1.1fr; gap: 48px; } }
+      label.field { display: block; margin-bottom: 18px; }
+      label.field > span { display: block; font-weight: 500; margin-bottom: 8px; }
+      input[type="text"], select, textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+        padding: 13px 16px; min-height: 52px;
+      }
+      textarea { min-height: 110px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); outline-offset: 1px; border-color: transparent; }
+      .radio-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .radio-chips label { cursor: pointer; }
+      .radio-chips input { position: absolute; opacity: 0; pointer-events: none; }
+      .radio-chips span {
+        display: inline-flex; align-items: center; min-height: 46px; padding: 9px 18px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted);
+      }
+      .radio-chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+      .radio-chips input:focus-visible + span { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+      .msg-preview {
+        display: none; margin-top: 20px; background: var(--sage-tint);
+        border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      }
+      .msg-preview.show { display: block; }
+      .msg-preview h3 { font-size: 1.35rem; margin-bottom: 10px; }
+      .msg-preview pre {
+        white-space: pre-wrap; font-family: inherit; font-size: 0.98rem;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px; margin: 0 0 16px;
+      }
+      .steps { display: grid; gap: 18px; margin-top: 28px; }
+      .step { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; }
+      .step .ball {
+        width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--tint); color: var(--accent);
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; font-weight: 600;
+      }
+      .step h3 { font-size: 1.4rem; margin-bottom: 4px; }
+      .step p { color: var(--muted); }
+
+      /* ---------- quiz ---------- */
+      .quiz-shell { max-width: 760px; margin-inline: auto; }
+      .quiz-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 5vw, 44px); box-shadow: var(--shadow); }
+      .quiz-card h2 { font-size: clamp(2.1rem, 6vw, 3.2rem); }
+      .quiz-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+      .progress { height: 6px; background: var(--tint); border-radius: 99px; overflow: hidden; margin: 14px 0 26px; }
+      .progress i { display: block; height: 100%; width: 0; background: var(--accent-soft); border-radius: 99px; transition: width 0.35s ease; }
+      .q-count { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
+      .q-text { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.65rem, 4.6vw, 2.2rem); font-weight: 600; line-height: 1.2; margin-bottom: 24px; }
+      .options { display: grid; gap: 12px; }
+      .option {
+        display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 18px;
+        padding: 17px 18px; font-size: 1.02rem; color: var(--ink); min-height: 60px;
+      }
+      .option:hover { border-color: var(--accent-soft); }
+      .option .letter {
+        flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--tint); color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 1px;
+      }
+      .option.selected { border-color: var(--accent); background: var(--tint-2); }
+      .option.selected .letter { background: var(--accent); color: var(--accent-ink); }
+      .quiz-nav { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+      .link-btn { border: 0; background: transparent; color: var(--muted); padding: 12px 6px; min-height: 48px; font-size: 0.98rem; }
+      .link-btn:hover { color: var(--accent); }
+      .result-tag { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.35rem; color: var(--accent); margin: 10px 0 18px; }
+      .result-body p { color: var(--muted); margin-bottom: 14px; }
+      .bars { display: grid; gap: 14px; margin: 26px 0; }
+      .bar-row { display: grid; grid-template-columns: 118px 1fr 34px; gap: 12px; align-items: center; font-size: 0.95rem; }
+      .bar-track { height: 10px; background: var(--tint); border-radius: 99px; overflow: hidden; }
+      .bar-track i { display: block; height: 100%; background: var(--sage); border-radius: 99px; }
+      .bar-row.win .bar-track i { background: var(--accent-soft); }
+      .bar-row.win { font-weight: 600; }
+      .first-step { background: var(--tint-2); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 24px 0; }
+      .first-step h3 { font-size: 1.5rem; margin-bottom: 8px; }
+      .first-step p { color: var(--muted); }
+      .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+      /* ---------- elas em si / products ---------- */
+      .banner { border-radius: 28px; overflow: hidden; position: relative; box-shadow: var(--shadow); }
+      .banner img { width: 100%; aspect-ratio: 16 / 8.5; object-fit: cover; }
+      @media (max-width: 700px) { .banner img { aspect-ratio: 4 / 3; } }
+      .banner figcaption {
+        position: absolute; left: 18px; bottom: 18px; right: 18px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px);
+        border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px;
+      }
+      .banner figcaption b { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; display: block; line-height: 1.15; }
+      .banner figcaption span { color: var(--muted); font-size: 0.95rem; }
+      .days { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 20px; }
+      .day-btn {
+        width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--surface); color: var(--muted); font-weight: 500; position: relative;
+      }
+      .day-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .day-btn.done::after {
+        content: ""; position: absolute; right: 2px; top: 2px; width: 11px; height: 11px;
+        border-radius: 50%; background: var(--sage); border: 2px solid var(--bg);
+      }
+      .day-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 34px); }
+      .day-panel h3 { font-size: 1.9rem; margin-bottom: 10px; }
+      .day-panel .prompt { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+      .day-panel textarea { margin-top: 18px; background: var(--bg); }
+      .day-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+      .grid-2 { display: grid; gap: 20px; margin-top: 30px; }
+      @media (min-width: 820px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+      .offer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+      .offer img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .offer .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .offer h3 { font-size: 1.75rem; }
+      .offer p { color: var(--muted); flex: 1; }
+      .offer .foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+      .soon-list { margin-top: 26px; border-top: 1px solid var(--line); }
+      .soon-row { display: flex; align-items: center; gap: 16px; padding: 18px 6px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+      .soon-row h3 { font-size: 1.45rem; margin-right: auto; }
+      .soon-badge { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+
+      /* ---------- footer / toast ---------- */
+      footer { border-top: 1px solid var(--line); padding: 40px 0 48px; margin-top: 20px; }
+      .foot-grid { display: grid; gap: 26px; }
+      @media (min-width: 820px) { .foot-grid { grid-template-columns: 1.2fr 1fr 1fr; } }
+      footer h3 { font-size: 1.5rem; margin-bottom: 8px; }
+      footer p, footer a { color: var(--muted); font-size: 0.96rem; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      footer ul a { display: inline-flex; padding: 8px 0; min-height: 40px; align-items: center; text-decoration: none; }
+      footer ul a:hover { color: var(--accent); }
+      .emergency { background: var(--sage-tint); border-radius: 16px; padding: 16px 18px; }
+      /* ---------- estratégia: cenas, raiz, Janeiro Branco ---------- */
+      .jb-ribbon { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; width: min(100% - 32px, 1180px); margin: 16px auto 0; padding: 12px 18px; border-radius: 16px;
+        background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer; }
+      .jb-ribbon[hidden] { display: none; }
+      .jb-ribbon:hover { border-color: var(--accent-soft); }
+      .jb-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--accent-soft); flex: none; }
+      .jb-go { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
+      @media (max-width: 520px) { .jb-ribbon { flex-wrap: nowrap; gap: 10px; padding: 10px 14px; font-size: 0.86rem; line-height: 1.35; } .jb-dot { display: none; } }
+      .scenes-band { background: var(--tint-2); }
+      .scenes { display: grid; gap: 14px; margin-top: 26px; }
+      @media (min-width: 700px) { .scenes { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (min-width: 1000px) { .scenes { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+      .scene { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px 22px 26px;
+        font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.35rem; line-height: 1.3; color: var(--ink); position: relative; transition: transform .25s ease, box-shadow .25s ease; }
+      .scene::before { content: "“"; position: absolute; left: 10px; top: 2px; font-size: 2.4rem; color: var(--accent-soft); line-height: 1; }
+      .scene:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      .root-note { margin-top: 30px; max-width: 760px; }
+      .root-note h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; margin-bottom: 10px; }
+      .root-note p { color: var(--muted); margin-bottom: 20px; }
+
+      /* ---------- rodapé escuro ---------- */
+      footer.site-foot { --f-bg: #2a1c14; --f-ink: #f6ebde; --f-muted: #cdb7a3; --f-line: rgba(246,235,222,0.14);
+        background: var(--f-bg); color: var(--f-ink); border-top: 0; margin-top: 56px; padding: 0 0 40px; position: relative; overflow: hidden; }
+      footer.site-foot::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 520px; height: 520px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(198,122,78,0.22), transparent 65%); pointer-events: none; animation: glow 9s ease-in-out infinite alternate; }
+      @keyframes glow { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px,40px) scale(1.12); } }
+      .foot-cta { text-align: center; padding: 64px 0 52px; border-bottom: 1px solid var(--f-line); position: relative; }
+      .foot-kicker { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: #e3a67c; margin: 0 0 14px; }
+      .foot-cta h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.08; color: var(--f-ink); margin: 0 auto 28px; max-width: 18ch; }
+      .foot-cta h2 em { color: #e3a67c; }
+      @media (max-width: 520px) { .foot-kicker { letter-spacing: 0.14em; font-size: 0.74rem; } .foot-cta { padding: 52px 0 44px; } }
+      .foot-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .btn.foot-ghost { background: transparent; color: var(--f-ink); border: 1px solid rgba(246,235,222,0.35); }
+      .btn.foot-ghost:hover { border-color: var(--f-ink); background: rgba(246,235,222,0.06); }
+      footer.site-foot .foot-grid { padding-top: 44px; gap: 34px; position: relative; }
+      @media (min-width: 820px) { footer.site-foot .foot-grid { grid-template-columns: 1.4fr 1fr 1.1fr; } footer.site-foot .emergency { grid-column: 1 / -1; } }
+      @media (min-width: 1100px) { footer.site-foot .foot-grid { grid-template-columns: 1.3fr 0.9fr 1fr 1.2fr; } footer.site-foot .emergency { grid-column: auto; } }
+      .foot-id { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+      .foot-logo { width: 46px; height: 46px; flex: none; border-radius: 12px; box-shadow: 0 0 0 1px var(--f-line); }
+      .foot-id strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+      .foot-id span { font-size: 0.86rem; color: var(--f-muted); }
+      footer.site-foot p { color: var(--f-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
+      footer.site-foot h3 { font-family: 'Jost', system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: #e3a67c; margin: 4px 0 10px; font-weight: 500; }
+      footer.site-foot ul a { color: var(--f-ink); gap: 10px; opacity: 0.88; transition: opacity .2s ease, transform .2s ease, color .2s ease; }
+      footer.site-foot ul a:hover { opacity: 1; color: #e3a67c; transform: translateX(4px); }
+      footer.site-foot .emergency { background: rgba(246,235,222,0.06); border: 1px solid var(--f-line); border-radius: 18px; padding: 18px 20px; align-self: start; }
+      footer.site-foot .emergency strong { color: var(--f-ink); }
+      footer.site-foot .emergency a { color: #e3a67c; }
+      .foot-bottom { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--f-line); font-size: 0.82rem; color: var(--f-muted); position: relative; }
+
+      /* ---------- animações ---------- */
+      .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+      .js .reveal.in { opacity: 1; transform: none; }
+      .hero .kicker, .hero h1, .hero .sub, .hero .hero-ctas, .hero .chips { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+      .hero h1 { animation-delay: .08s; } .hero .sub { animation-delay: .18s; } .hero .hero-ctas { animation-delay: .28s; } .hero .chips { animation-delay: .38s; }
+      .hero-img { animation: photoIn 1.1s cubic-bezier(.2,.7,.2,1) .15s both; }
+      .hero-img img { animation: floaty 7s ease-in-out 1.3s infinite alternate; }
+      .hero-badge { animation: rise .8s cubic-bezier(.2,.7,.2,1) .7s both; }
+      @keyframes photoIn { from { opacity: 0; transform: scale(.94) translateY(16px); } to { opacity: 1; transform: none; } }
+      @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+      .btn:hover { transform: translateY(-2px); }
+      .btn.whats { position: relative; }
+      .btn.whats::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(31,122,84,.45); animation: pulse 2.8s ease-out 2s infinite; pointer-events: none; }
+      @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(31,122,84,.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(31,122,84,0); } }
+      .start-row, .offer, .move, .step, .soon-row, .faq details { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+      .start-row:hover { transform: translateX(6px); }
+      .start-row .arrow { transition: transform .25s ease; } .start-row:hover .arrow { transform: translateX(4px); }
+      .offer:hover, .move:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+      .offer img, .banner img { transition: transform .8s cubic-bezier(.2,.7,.2,1); } .offer:hover img, .banner:hover img { transform: scale(1.04); }
+      .title em, h1 em { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .9s ease .3s; }
+      .in .title em, .title.in em, .hero h1 em { background-size: 100% 1px; }
+      @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .btn.whats::after, footer.site-foot::before, .hero-img img { animation: none; } }
+
+      .emergency p { color: var(--ink); }
+      #toast {
+        position: fixed; left: 50%; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px); z-index: 80;
+        background: var(--ink); color: var(--bg); border-radius: 18px; width: max-content;
+        padding: 12px 20px; font-size: 0.95rem; opacity: 0; pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease; max-width: calc(100vw - 40px); text-align: center;
+      }
+      @media (min-width: 860px) { #toast { bottom: 32px; } }
+      #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="#" data-goto="inicio" aria-label="Kerley Cristina, ir para o início">
+          <img class="brand-photo" src="assets/kerley-cristina.jpg" alt="" width="48" height="48" />
+          <span class="brand-text">
+            <b>Kerley Cristina</b>
+            <small>psicóloga clínica · CRP 01/19.955</small>
+          </span>
+        </a>
+        <nav class="desk" aria-label="Navegação principal">
+          <button type="button" data-goto="inicio" aria-current="page">Início</button>
+          <button type="button" data-goto="sessao">Sessão</button>
+          <button type="button" data-goto="quiz">Quiz</button>
+          <button type="button" data-goto="elas">Elas em Si</button>
+          <button type="button" data-goto="produtos">Produtos</button>
+        </nav>
+        <a class="ig-pill wa-pill" href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener" aria-label="WhatsApp de agendamento da Kerley Cristina">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.8c.3 2 2.2 3.9 4.2 4.2l1.3-1.3 2.3 1.1c-.2 1.3-1.2 2-2.5 1.9-3.9-.4-7-3.5-7.4-7.4C6.8 7 7.5 6 8.8 5.8L9.9 8.1z" fill="currentColor" stroke="none"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="ig-pill" href="https://www.instagram.com/kerleycristina.psi/" target="_blank" rel="noopener" aria-label="Instagram @kerleycristina.psi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          <span>@kerleycristina.psi</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= INÍCIO ================= -->
+      <div class="view active" id="view-inicio">
+        <button type="button" class="jb-ribbon" id="jb-ribbon" data-goto="sessao" hidden>
+          <span class="jb-dot" aria-hidden="true"></span>
+          <span><strong>Janeiro Branco</strong> · cuide da sua saúde mental antes do limite.</span>
+          <span class="jb-go">Agendar →</span>
+        </button>
+        <section class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <p class="kicker">Psicoterapia online para mulheres</p>
+              <h1>por fora, você dá conta de tudo. por dentro, já não sabe <em>quem você é</em>.</h1>
+              <p class="sub">Sou <strong>Kerley Cristina</strong>, psicóloga clínica há 11 anos, com atendimento online. Acompanho mulheres que aprenderam cedo a ser fortes demais: cuidam de todo mundo, resolvem tudo e deixam as próprias necessidades para depois. Na terapia, trabalhamos juntas para você sair do modo sobrevivência e da responsabilidade infinita e voltar a ter consciência, escolha e identidade, sem abrir mão do que construiu.</p>
+              <div class="hero-ctas">
+                <a class="btn whats" href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener">Quero agendar minha sessão</a>
+                <button type="button" class="btn ghost" data-goto="quiz">Descobrir por onde começar · quiz grátis</button>
+              </div>
+              <div class="chips" aria-label="Informações do atendimento">
+                <span class="chip">Atendimento online</span>
+                <span class="chip">Brasília, DF</span>
+                <span class="chip">Mulheres e adolescentes</span>
+                <span class="chip">CRP 01/19.955</span>
+              </div>
+            </div>
+            <figure class="hero-img">
+              <img src="assets/kerley-cristina.jpg" alt="Kerley Cristina sorrindo, de blusa clara e brincos dourados, em um ambiente claro" width="1086" height="1448" fetchpriority="high" />
+              <figcaption class="hero-badge">
+                <b>Kerley Cristina</b>
+                Psicóloga clínica · CRP 01/19.955
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section aria-labelledby="cenas" class="scenes-band">
+          <div class="wrap">
+            <p class="kicker">Talvez você se reconheça</p>
+            <h2 class="title" id="cenas">a mulher que <em>dá conta</em> de tudo</h2>
+            <div class="scenes">
+              <blockquote class="scene">Você lembra do remédio, da consulta e do aniversário de todo mundo. Quem lembra dos seus?</blockquote>
+              <blockquote class="scene">Organizou a festa inteira e não lembra de ter sentado à mesa.</blockquote>
+              <blockquote class="scene">Todo mundo te vê como a forte. Por isso, quase ninguém pergunta como você está de verdade.</blockquote>
+              <blockquote class="scene">Quando sobra um tempo só seu, você usa para resolver a vida dos outros.</blockquote>
+              <blockquote class="scene">Diz “sim” querendo dizer “não”, e depois ainda se explica demais.</blockquote>
+              <blockquote class="scene">A vida que você construiu funciona. Mas já não parece caber em você.</blockquote>
+            </div>
+            <div class="root-note">
+              <h3>isso não é fraqueza, nem falta de organização.</h3>
+              <p>Muitas mulheres aprenderam cedo que precisavam ser fortes, dar conta e deixar as próprias necessidades para depois. Funcionou por muito tempo. Na terapia, a gente olha para essa raiz com cuidado, para você sair do modo sobrevivência sem abrir mão do que construiu.</p>
+              <div class="hero-ctas">
+                <a class="btn whats" href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener">Quero agendar minha sessão</a>
+                <button type="button" class="btn ghost" data-goto="quiz">Descobrir por onde começar · quiz grátis</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="comecar">
+          <div class="wrap">
+            <p class="kicker">Por onde começar</p>
+            <h2 class="title" id="comecar">escolha o seu <em>próximo passo</em></h2>
+            <div class="start-list">
+              <button type="button" class="start-row" data-goto="sessao">
+                <span class="num">01</span>
+                <span><h3>Psicoterapia online</h3><p>Um espaço só seu, com sigilo, para cuidar da raiz e não só do sintoma.</p></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="start-row" data-goto="quiz">
+                <span class="num">02</span>
+                <span><h3>Quiz Elas em Si <span class="tag-free">· gratuito</span></h3><p>9 perguntas, cerca de 2 minutos: descubra por qual movimento o seu momento pede para começar.</p></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="start-row" data-goto="elas">
+                <span class="num">03</span>
+                <span><h3>Workbook De volta a si</h3><p>7 dias de práticas curtas para voltar a se escutar no meio da rotina.</p></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="start-row" data-goto="elas">
+                <span class="num">04</span>
+                <span><h3>Círculo de Mulheres</h3><p>Encontros mensais para partilhar, ser ouvida e não caminhar sozinha.</p></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="start-row" data-goto="elas">
+                <span class="num">05</span>
+                <span><h3>Mentoria Elas em Si <span class="tag-free">· em breve</span></h3><p>Em estruturação. Entre na lista de interesse e seja avisada quando abrir.</p></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sobre" style="padding-top:8px">
+          <div class="wrap about-grid">
+            <div>
+              <p class="kicker">Sobre mim</p>
+              <h2 class="title" id="sobre">prazer, eu sou a <em>Kerley</em></h2>
+              <p class="lead">Há 11 anos acompanho mulheres que seguram tudo: a casa, o trabalho, a família, as expectativas dos outros. Por fora, funcionam muito bem. Por dentro, foram se afastando de quem são. Eu não olho para ansiedade, autoestima e relacionamentos como problemas separados: olho para a raiz, o lugar onde você aprendeu que precisava ser forte e deixar a si mesma para depois.</p>
+              <p class="lead">Neste aplicativo está tudo em um lugar só: agendar a sua sessão, fazer o quiz, acessar a área Elas em Si e conhecer os meus materiais.</p>
+            </div>
+            <ul class="facts">
+              <li><span>Profissional</span><span>Kerley Cristina</span></li>
+              <li><span>Registro</span><span>CRP 01/19.955</span></li>
+              <li><span>Base</span><span>Brasília, DF</span></li>
+              <li><span>Atendimento</span><span>Online</span></li>
+              <li><span>Público</span><span>Mulheres e adolescentes</span></li>
+              <li><span>Instagram</span><span>@kerleycristina.psi</span></li>
+            </ul>
+          </div>
+          <div class="wrap">
+            <div class="moves">
+              <article class="move">
+                <span class="n">movimento um</span>
+                <h3>Reconhecer-se</h3>
+                <p>Olhar para a sua história com honestidade: onde você está, o que construiu e o que já não cabe mais.</p>
+              </article>
+              <article class="move">
+                <span class="n">movimento dois</span>
+                <h3>Perceber-se</h3>
+                <p>Voltar a ouvir o que você sente e o que você quer, no meio do dia a dia, além dos papéis que ocupa.</p>
+              </article>
+              <article class="move">
+                <span class="n">movimento três</span>
+                <h3>Valorizar-se</h3>
+                <p>Se escolher sem culpa: colocar limites, decidir a partir de si e sustentar isso na prática.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq" style="padding-top:8px">
+          <div class="wrap">
+            <p class="kicker">Dúvidas frequentes</p>
+            <h2 class="title" id="faq">antes de <em>começar</em></h2>
+            <div class="faq">
+              <details>
+                <summary>Como funciona o atendimento online?</summary>
+                <p>As sessões acontecem por videochamada, em horário combinado com você. Você só precisa de um lugar reservado, onde se sinta à vontade para falar, e de uma conexão estável. Tudo o que é dito em sessão é sigiloso, como manda o Código de Ética da Psicologia.</p>
+              </details>
+              <details>
+                <summary>Preciso estar muito mal para fazer terapia?</summary>
+                <p>Não. Muitas mulheres chegam funcionando bem por fora, só sentindo que se perderam de si no caminho. Começar antes de chegar no limite é uma forma de cuidado, não um exagero.</p>
+              </details>
+              <details>
+                <summary>Como é a primeira sessão?</summary>
+                <p>É uma conversa para eu conhecer você e o seu momento, e para você sentir se faz sentido seguirmos juntas. Você fala no seu ritmo e não precisa ter tudo organizado na cabeça. No fim, combinamos como será o processo.</p>
+              </details>
+              <details>
+                <summary>Como solicito uma sessão?</summary>
+                <p>Você pode me chamar direto no WhatsApp pelo botão aqui do aplicativo, ou montar a sua mensagem na aba Sessão e enviar por lá. Eu respondo pessoalmente, conversamos sobre o seu momento e combinamos valores e horários disponíveis.</p>
+              </details>
+              <details>
+                <summary>O quiz é um diagnóstico?</summary>
+                <p>Não. O Quiz Elas em Si é um convite ao autoconhecimento: ele mostra por qual movimento o seu momento pede para começar. Ele não é um diagnóstico e não substitui o acompanhamento psicológico.</p>
+              </details>
+              <details>
+                <summary>Qual é a diferença entre terapia e mentoria?</summary>
+                <p>A psicoterapia é um processo clínico individual, voltado ao seu cuidado em profundidade. A Mentoria Elas em Si é um acompanhamento em grupo, com ferramentas práticas e partilha entre mulheres. Uma não substitui a outra, e eu te ajudo a entender qual faz sentido para o seu momento.</p>
+              </details>
+              <details>
+                <summary>Você atende adolescentes?</summary>
+                <p>Sim, também acompanho adolescentes. Nesse caso, a primeira conversa é com a família, para entendermos juntos a demanda e combinarmos como será o processo.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= SESSÃO ================= -->
+      <div class="view" id="view-sessao">
+        <section>
+          <div class="wrap">
+            <p class="kicker">Psicoterapia online</p>
+            <h2 class="title">solicite a sua <em>sessão</em></h2>
+            <p class="lead">Sem formulário frio e sem compromisso. Você monta a mensagem aqui, envia no meu WhatsApp e eu mesma respondo. A primeira conversa serve para eu entender o seu momento e, juntas, vermos o melhor caminho.</p>
+
+            <div class="form-grid">
+              <div>
+                <div class="steps">
+                  <div class="step">
+                    <span class="ball">1</span>
+                    <div><h3>Você me chama</h3><p>Monte a sua mensagem e envie no meu WhatsApp, ou me chame direto por lá.</p></div>
+                  </div>
+                  <div class="step">
+                    <span class="ball">2</span>
+                    <div><h3>A gente conversa</h3><p>Entendo o seu momento, tiro as suas dúvidas e combinamos valores e horários.</p></div>
+                  </div>
+                  <div class="step">
+                    <span class="ball">3</span>
+                    <div><h3>Começamos</h3><p>Sessões online, com sigilo, no seu ritmo. Aqui você não precisa ser forte o tempo todo.</p></div>
+                  </div>
+                </div>
+                <p class="kicker" style="margin-top:36px">Temas que aparecem por aqui</p>
+                <div class="chips">
+                  <span class="chip">Reposicionamento</span>
+                  <span class="chip">Autoestima</span>
+                  <span class="chip">Limites sem culpa</span>
+                  <span class="chip">Transições de vida</span>
+                  <span class="chip">Cansaço de ser a forte</span>
+                  <span class="chip">Identidade além dos papéis</span>
+                </div>
+                <p class="note" style="margin-top:22px">Valores e horários são combinados na nossa conversa, de acordo com a disponibilidade da agenda.</p>
+              </div>
+
+              <div class="card form-first" id="form-sessao">
+                <h3 class="serif" style="font-size:1.8rem;margin-bottom:20px">Monte a sua mensagem</h3>
+                <label class="field">
+                  <span>Seu nome</span>
+                  <input type="text" id="f-nome" autocomplete="name" placeholder="Como posso te chamar?" />
+                </label>
+                <label class="field">
+                  <span>O que você procura?</span>
+                  <select id="f-tipo">
+                    <option value="sessões de psicoterapia online">Psicoterapia online</option>
+                    <option value="a Mentoria Elas em Si">Mentoria Elas em Si</option>
+                    <option value="o Workbook De volta a si">Workbook De volta a si</option>
+                    <option value="o Círculo de Mulheres">Círculo de Mulheres</option>
+                    <option value="tirar uma dúvida antes de decidir">Tirar uma dúvida</option>
+                  </select>
+                </label>
+                <div class="field" style="margin-bottom:18px">
+                  <span style="display:block;font-weight:500;margin-bottom:8px">Período que funciona melhor para você</span>
+                  <div class="radio-chips" role="radiogroup" aria-label="Período preferido">
+                    <label><input type="radio" name="periodo" value="pela manhã" /><span>Manhã</span></label>
+                    <label><input type="radio" name="periodo" value="à tarde" /><span>Tarde</span></label>
+                    <label><input type="radio" name="periodo" value="à noite" /><span>Noite</span></label>
+                    <label><input type="radio" name="periodo" value="com flexibilidade de horário" checked /><span>Sou flexível</span></label>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>Quer me contar um pouquinho do seu momento? <span style="color:var(--muted);font-weight:400">(opcional)</span></span>
+                  <textarea id="f-msg" placeholder="Escreva com as suas palavras, sem se preocupar em explicar tudo agora."></textarea>
+                </label>
+                <button type="button" class="btn primary" id="btn-montar" style="width:100%">Montar minha mensagem</button>
+                <p class="note" style="text-align:center;margin-top:14px">Prefere ir direto? <a href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener" style="color:#1f7a54;font-weight:500">Chamar no WhatsApp</a></p>
+
+                <div class="msg-preview" id="msg-preview" aria-live="polite">
+                  <h3>Sua mensagem está pronta</h3>
+                  <pre id="msg-text"></pre>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px">
+                    <a class="btn whats small" id="btn-enviar-wa" href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+                    <button type="button" class="btn ghost small" id="btn-copiar-msg">Copiar mensagem</button>
+                  </div>
+                  <p class="note" style="margin-top:14px">Ao tocar em enviar, a mensagem é copiada e o WhatsApp abre: é só colar na conversa e enviar. Respondo pessoalmente, em horário comercial.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= QUIZ ================= -->
+      <div class="view" id="view-quiz">
+        <section>
+          <div class="wrap quiz-shell">
+            <div class="quiz-card" id="quiz-intro">
+              <p class="kicker">Quiz Elas em Si</p>
+              <h2>o que está <em style="color:var(--accent)">desalinhado</em> na sua vida?</h2>
+              <p class="lead">Você construiu família, trabalho, uma vida inteira. Mesmo assim, alguma coisa ainda não encaixa. Este quiz não é para te rotular: é para mostrar por onde o seu reencontro com você pode começar.</p>
+              <p class="lead" style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--ink)">Você não se perdeu. Você cresceu, e a vida ficou pequena para você.</p>
+              <div class="quiz-meta">
+                <span class="chip">9 perguntas</span>
+                <span class="chip">Cerca de 2 minutos</span>
+                <span class="chip">Sem respostas certas</span>
+                <span class="chip">Gratuito</span>
+              </div>
+              <button type="button" class="btn primary" id="quiz-start">Começar o quiz</button>
+              <p class="note" style="margin-top:20px">Este quiz é um convite ao autoconhecimento. Ele não é um diagnóstico e não substitui o acompanhamento psicológico.</p>
+            </div>
+
+            <div class="quiz-card" id="quiz-play" hidden>
+              <div class="q-count"><span id="q-step">Pergunta 1</span><span id="q-count">1 de 9</span></div>
+              <div class="progress" aria-hidden="true"><i id="q-bar"></i></div>
+              <p class="q-text" id="q-text"></p>
+              <div class="options" id="q-options"></div>
+              <div class="quiz-nav">
+                <button type="button" class="link-btn" id="q-back">← Voltar</button>
+                <span class="note">Escolha a que mais parece com você hoje.</span>
+              </div>
+            </div>
+
+            <div class="quiz-card" id="quiz-result" hidden>
+              <p class="kicker">O seu momento no Elas em Si</p>
+              <h2 id="r-title"></h2>
+              <p class="result-tag" id="r-tag"></p>
+              <div class="result-body" id="r-body"></div>
+              <div class="bars" id="r-bars" aria-label="Como ficaram os seus três movimentos"></div>
+              <div class="first-step">
+                <p class="kicker" style="margin-bottom:8px">Seu primeiro passo, faça hoje</p>
+                <h3 id="r-step-title"></h3>
+                <p id="r-step-body"></p>
+              </div>
+              <p class="lead" style="margin-top:0">Um quiz mostra o ponto. Na <strong>terapia</strong>, a gente olha para a raiz com profundidade, e no <strong>Círculo de Mulheres</strong> você continua esse caminho ao lado de mulheres que estão no mesmo momento que você.</p>
+              <div class="quiz-actions">
+                <button type="button" class="btn primary" data-goto="elas">Conhecer a área Elas em Si</button>
+                <button type="button" class="btn ghost" id="r-copy">Copiar meu resultado</button>
+                <button type="button" class="link-btn" id="r-redo">Refazer o quiz</button>
+              </div>
+              <p class="note" style="margin-top:22px">Este quiz é um convite ao autoconhecimento. Ele não é um diagnóstico e não substitui o acompanhamento psicológico. Se você estiver passando por um sofrimento intenso, procure uma profissional de saúde mental.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ELAS EM SI ================= -->
+      <div class="view" id="view-elas">
+        <section>
+          <div class="wrap">
+            <p class="kicker">Área da aluna e comunidade</p>
+            <h2 class="title">Elas <em>em Si</em></h2>
+            <p class="lead">O espaço de quem já está no caminho: a trilha de 7 dias do workbook, a mentoria, o Círculo de Mulheres e a newsletter Pergunte à Kerley.</p>
+
+            <figure class="banner" style="margin:32px 0 0">
+              <img loading="lazy" decoding="async" src="assets/circulo.webp" alt="Ilustração em aquarela de mulheres sentadas em círculo em uma sala clara, com plantas e luz de janela" />
+              <figcaption>
+                <b>Círculo de Mulheres</b>
+                <span>Encontros mensais para partilhar, se escutar e continuar.</span>
+              </figcaption>
+            </figure>
+
+            <div style="margin-top:48px">
+              <p class="kicker">Workbook De volta a si</p>
+              <h2 class="title" style="font-size:clamp(1.9rem,5vw,2.7rem)">sua trilha de <em>7 dias</em></h2>
+              <p class="lead">Um dia de cada vez, curto e possível. Toque em um dia para abrir a prática e escrever a sua reflexão.</p>
+              <div class="days" id="days" role="group" aria-label="Dias da trilha"></div>
+              <div class="day-panel">
+                <p class="kicker" id="day-kicker" style="margin-bottom:8px">Dia 1</p>
+                <h3 id="day-title"></h3>
+                <p class="prompt" id="day-prompt"></p>
+                <textarea id="day-text" placeholder="Escreva aqui, do seu jeito. O que você escrever fica guardado só neste aparelho."></textarea>
+                <div class="day-actions">
+                  <button type="button" class="btn primary small" id="day-done">Concluir este dia</button>
+                  <span class="note" id="day-progress"></span>
+                </div>
+              </div>
+              <p class="note" style="margin-top:16px">Já é aluna e quer o material completo do workbook? Peça o seu acesso pelo WhatsApp.</p>
+              <button type="button" class="btn ghost small" style="margin-top:12px" data-copy="Oi, Kerley! Sou aluna Elas em Si e quero acessar o material completo do Workbook De volta a si. Pode me enviar?">Pedir acesso ao material</button>
+            </div>
+
+            <div class="grid-2">
+              <article class="offer">
+                <img loading="lazy" decoding="async" src="assets/workbook.webp" alt="Ilustração em aquarela de mãos escrevendo em um caderno, com café e flores secas ao lado" />
+                <div class="body">
+                  <span class="tag-free">Acompanhamento em grupo</span>
+                  <h3>Mentoria Elas em Si</h3>
+                  <p>Você atravessa os três movimentos com acompanhamento, ferramentas práticas e outras mulheres no mesmo momento que você. Está em estruturação: entre na lista de interesse para ser avisada primeiro.</p>
+                  <div class="foot">
+                    <button type="button" class="btn primary small" data-copy="Oi, Kerley! Quero entrar na lista de interesse da Mentoria Elas em Si.">Entrar na lista de interesse</button>
+                  </div>
+                </div>
+              </article>
+              <article class="card" style="display:flex;flex-direction:column;gap:12px">
+                <span class="tag-free">Newsletter semanal</span>
+                <h3 class="serif" style="font-size:1.75rem">Pergunte à Kerley</h3>
+                <p style="color:var(--muted)">Toda semana eu respondo, com calma e profundidade, uma pergunta de uma mulher da comunidade. A sua pode ser a próxima, e você pode assinar só com o primeiro nome.</p>
+                <label class="field" style="margin:6px 0 0">
+                  <span>Sua pergunta</span>
+                  <textarea id="news-q" placeholder="O que você gostaria de me perguntar?"></textarea>
+                </label>
+                <div>
+                  <button type="button" class="btn whats small" id="news-send">Enviar minha pergunta</button>
+                </div>
+                <p class="note">O WhatsApp abre com a sua pergunta copiada: é só colar na conversa e enviar.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= PRODUTOS ================= -->
+      <div class="view" id="view-produtos">
+        <section>
+          <div class="wrap">
+            <p class="kicker">Materiais e programas</p>
+            <h2 class="title">para continuar <em>no seu ritmo</em></h2>
+            <p class="lead">Do quiz gratuito à mentoria, cada material foi pensado para um momento do caminho. Comece pelo que faz sentido para você hoje. Valores e formas de acesso são combinados no WhatsApp, sem pressa e sem pressão.</p>
+
+            <div class="grid-2">
+              <article class="offer">
+                <img loading="lazy" decoding="async" src="assets/hero.webp" alt="Ilustração em aquarela de uma mulher olhando pela janela" style="object-position:72% 50%" />
+                <div class="body">
+                  <span class="tag-free">Gratuito</span>
+                  <h3>Quiz Elas em Si</h3>
+                  <p>O que está desalinhado na sua vida? Descubra por qual movimento o seu momento pede para começar, em cerca de 2 minutos.</p>
+                  <div class="foot"><button type="button" class="btn primary small" data-goto="quiz">Fazer agora</button></div>
+                </div>
+              </article>
+              <article class="offer">
+                <img loading="lazy" decoding="async" src="assets/workbook.webp" alt="Ilustração em aquarela de mãos escrevendo em um caderno com café ao lado" />
+                <div class="body">
+                  <span class="tag-free">7 dias</span>
+                  <h3>Workbook De volta a si</h3>
+                  <p>Uma trilha curta, calorosa e prática para você se reconhecer, se perceber e se valorizar um dia de cada vez, escrevendo à mão.</p>
+                  <div class="foot"><button type="button" class="btn primary small" data-copy="Oi, Kerley! Quero saber como acesso o Workbook De volta a si, de 7 dias.">Quero o workbook</button></div>
+                </div>
+              </article>
+              <article class="offer">
+                <img loading="lazy" decoding="async" src="assets/circulo.webp" alt="Ilustração em aquarela de um círculo de mulheres em uma sala clara" />
+                <div class="body">
+                  <span class="tag-free">Em estruturação</span>
+                  <h3>Mentoria Elas em Si</h3>
+                  <p>Em grupo, para reposicionar a sua vida sem abandonar quem você é nem o que construiu.</p>
+                  <div class="foot"><button type="button" class="btn primary small" data-copy="Oi, Kerley! Quero entrar na lista de interesse da Mentoria Elas em Si.">Entrar na lista de interesse</button></div>
+                </div>
+              </article>
+              <article class="offer">
+                <img loading="lazy" decoding="async" src="assets/circulo.webp" alt="Ilustração em aquarela de mulheres em círculo, com plantas e luz natural" style="object-position:30% 60%" />
+                <div class="body">
+                  <span class="tag-free">Comunidade mensal</span>
+                  <h3>Círculo de Mulheres</h3>
+                  <p>Encontros mensais de partilha e continuidade, para você não caminhar sozinha depois dos primeiros passos.</p>
+                  <div class="foot"><button type="button" class="btn primary small" data-copy="Oi, Kerley! Quero saber como entrar para o Círculo de Mulheres.">Quero entrar</button></div>
+                </div>
+              </article>
+            </div>
+
+            <div style="margin-top:52px">
+              <p class="kicker">Infoprodutos</p>
+              <h2 class="title" style="font-size:clamp(1.9rem,5vw,2.7rem)">chegando <em>em breve</em></h2>
+              <p class="lead">Materiais sobre autoestima e posicionamento que estou preparando para você. Quer ser avisada quando abrirem?</p>
+              <div class="soon-list">
+                <div class="soon-row">
+                  <h3>Programa Posicionadas</h3>
+                  <span class="soon-badge">Em breve</span>
+                  <button type="button" class="btn ghost small" data-copy="Oi, Kerley! Quero ser avisada quando o Programa Posicionadas estiver disponível.">Avise-me</button>
+                </div>
+                <div class="soon-row">
+                  <h3>CM10</h3>
+                  <span class="soon-badge">Em breve</span>
+                  <button type="button" class="btn ghost small" data-copy="Oi, Kerley! Quero ser avisada quando o CM10 estiver disponível.">Avise-me</button>
+                </div>
+                <div class="soon-row">
+                  <h3>Traços Revelados</h3>
+                  <span class="soon-badge">Em breve</span>
+                  <button type="button" class="btn ghost small" data-copy="Oi, Kerley! Quero ser avisada quando o Traços Revelados estiver disponível.">Avise-me</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-cta reveal">
+          <p class="foot-kicker">o próximo passo pode ser pequeno</p>
+          <h2>você não precisa dar conta de tudo <em>sozinha</em>.</h2>
+          <div class="foot-cta-btns">
+            <a class="btn whats" href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg> Quero agendar minha sessão</a>
+            <a class="btn foot-ghost" href="#" data-goto="quiz">Fazer o quiz grátis</a>
+          </div>
+        </div>
+        <div class="foot-grid">
+          <div class="foot-brand reveal">
+            <div class="foot-id"><svg class="foot-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#3e2a1e"/><path fill="#fbf5ec" d="M13.074000000000002 46.75Q12.942000000000002 46.75 12.942000000000002 46.486000000000004Q12.942000000000002 46.222 13.074000000000002 46.222Q14.350000000000001 46.222 15.010000000000002 46.001999999999995Q15.670000000000002 45.782 16.0 45.122Q16.330000000000002 44.462 16.55 43.186L20.158 22.814Q20.51 20.922 20.048000000000002 20.35Q19.586 19.778000000000002 17.782 19.778000000000002Q17.694000000000003 19.778000000000002 17.694000000000003 19.514000000000003Q17.694000000000003 19.25 17.782 19.25Q18.794 19.25 19.96 19.316000000000003Q21.126 19.382 22.445999999999998 19.382Q23.810000000000002 19.382 25.086000000000002 19.316000000000003Q26.362000000000002 19.25 27.286 19.25Q27.374000000000002 19.25 27.374000000000002 19.514000000000003Q27.374000000000002 19.778000000000002 27.286 19.778000000000002Q26.009999999999998 19.778000000000002 25.372 20.042Q24.734 20.306 24.404 20.966Q24.073999999999998 21.626 23.854 22.902L20.246000000000002 43.186Q20.026 44.462 20.003999999999998 45.122Q19.982 45.782 20.509999999999998 46.001999999999995Q21.038 46.222 22.445999999999998 46.222Q22.578000000000003 46.222 22.578000000000003 46.486000000000004Q22.578000000000003 46.75 22.445999999999998 46.75Q21.39 46.75 20.356 46.706Q19.322000000000003 46.662 17.738 46.662Q16.418 46.662 15.23 46.706Q14.042000000000002 46.75 13.074000000000002 46.75ZM33.886 46.75Q32.654 46.75 32.038 46.706Q31.421999999999997 46.662 31.07 46.354Q30.718000000000004 46.046 30.388 45.342Q30.058 44.638 29.508 43.318Q28.958 41.998 27.858 39.886L23.59 31.614L26.538 29.062L30.894 37.466Q32.478 40.502 33.468 42.262Q34.458 44.022 35.162 44.858000000000004Q35.866 45.694 36.46 45.958Q37.054 46.222 37.89 46.222Q38.022 46.222 38.022 46.486000000000004Q38.022 46.75 37.89 46.75Q36.306 46.75 35.316 46.75Q34.326 46.75 33.886 46.75ZM19.454 34.826 31.817999999999998 23.386000000000003Q33.446 21.89 33.336 20.834000000000003Q33.226 19.778000000000002 31.421999999999997 19.778000000000002Q31.334000000000003 19.778000000000002 31.334000000000003 19.514000000000003Q31.334000000000003 19.25 31.421999999999997 19.25Q32.302 19.25 33.775999999999996 19.316000000000003Q35.25 19.382 36.746 19.382Q38.286 19.382 39.188 19.316000000000003Q40.089999999999996 19.25 40.926 19.25Q41.058 19.25 41.058 19.514000000000003Q41.058 19.778000000000002 40.926 19.778000000000002Q39.298 19.778000000000002 37.141999999999996 20.746000000000002Q34.986 21.714000000000002 32.874 23.650000000000002L20.51 34.870000000000005Z"/><path fill="#a85a32" d="M45.75263636363637 43.919000000000004Q43.406636363636366 43.919000000000004 41.91063636363637 42.916000000000004Q40.41463636363637 41.913000000000004 39.68363636363637 40.349000000000004Q38.952636363636366 38.785000000000004 38.952636363636366 37.187000000000005Q38.952636363636366 35.487 39.64963636363636 34.161Q40.346636363636364 32.835 41.50263636363637 31.934Q42.65863636363637 31.033 44.03563636363637 30.557000000000002Q45.412636363636366 30.081000000000003 46.772636363636366 30.081000000000003Q47.75863636363637 30.081000000000003 48.71063636363637 30.353Q49.662636363636366 30.625 50.29163636363637 31.169Q50.92063636363637 31.713 50.92063636363637 32.461Q50.92063636363637 33.005 50.51263636363637 33.43000000000001Q50.10463636363637 33.855000000000004 49.288636363636364 33.855000000000004Q48.54063636363637 33.855000000000004 48.11563636363637 33.464Q47.690636363636365 33.073 47.41863636363637 32.359Q47.14663636363637 31.611000000000004 46.772636363636366 31.203000000000003Q46.39863636363637 30.795 45.51463636363636 30.795Q43.882636363636365 30.795 42.964636363636366 32.274Q42.04663636363637 33.753 42.04663636363637 36.099000000000004Q42.04663636363637 37.833 42.57363636363637 39.260999999999996Q43.10063636363637 40.689 44.29063636363637 41.556Q45.480636363636364 42.423 47.452636363636366 42.423Q48.43863636363636 42.423 49.20363636363636 42.185Q49.968636363636364 41.947 50.784636363636366 41.437000000000005Q50.852636363636364 41.369 50.971636363636364 41.505Q51.090636363636364 41.641000000000005 51.022636363636366 41.709Q49.83263636363637 42.797000000000004 48.59163636363637 43.358000000000004Q47.35063636363637 43.919000000000004 45.75263636363637 43.919000000000004Z"/></svg><div><strong>Kerley Cristina</strong><span>Psicóloga clínica · CRP 01/19.955</span></div></div>
+            <p>Psicoterapia online para mulheres que funcionam bem por fora, mas perderam contato com quem são por dentro. Brasília, DF · atendimento online para mulheres e adolescentes.</p>
+          </div>
+          <nav class="foot-col reveal" aria-label="Navegação do rodapé">
+            <h3>Navegue</h3>
+            <ul>
+              <li><a href="#" data-goto="inicio">Início</a></li>
+              <li><a href="#" data-goto="sessao">Solicitar uma sessão</a></li>
+              <li><a href="#" data-goto="quiz">Quiz Elas em Si</a></li>
+              <li><a href="#" data-goto="elas">Área Elas em Si</a></li>
+              <li><a href="#" data-goto="produtos">Materiais e programas</a></li>
+            </ul>
+          </nav>
+          <div class="foot-col reveal">
+            <h3>Fale comigo</h3>
+            <ul>
+              <li><a href="https://wa.me/message/DV2VJORNOUM4C1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg> WhatsApp de agendamento</a></li>
+              <li><a href="https://www.instagram.com/kerleycristina.psi/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg> @kerleycristina.psi</a></li>
+              <li><a href="https://www.instagram.com/elaemsii/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg> Elas em Si · @elaemsii</a></li>
+            </ul>
+          </div>
+          <div class="emergency reveal">
+            <p><strong>Precisa de apoio agora?</strong><br />Se você estiver em sofrimento intenso, ligue <a href="tel:188"><strong>188</strong></a> (CVV, gratuito e sigiloso, 24 horas) ou procure um serviço de saúde próximo de você.</p>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Kerley Cristina · Psicóloga clínica · CRP 01/19.955</span>
+          <span>O conteúdo deste site não substitui o acompanhamento psicológico.</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="tabs" aria-label="Navegação do aplicativo">
+      <button type="button" data-goto="inicio" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Início
+      </button>
+      <button type="button" data-goto="sessao">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Sessão
+      </button>
+      <button type="button" data-goto="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+        Quiz
+      </button>
+      <button type="button" data-goto="elas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.3.2 4 1.8 4.5 4.8"/></svg>
+        Elas em Si
+      </button>
+      <button type="button" data-goto="produtos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+        Produtos
+      </button>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- navegação entre abas ---------- */
+        var views = ["inicio", "sessao", "quiz", "elas", "produtos"];
+        function showView(name) {
+          if (views.indexOf(name) === -1) name = "inicio";
+          views.forEach(function (v) {
+            document.getElementById("view-" + v).classList.toggle("active", v === name);
+          });
+          document.querySelectorAll("[data-goto]").forEach(function (el) {
+            if (el.tagName === "BUTTON" && el.closest("nav")) {
+              if (el.getAttribute("data-goto") === name) el.setAttribute("aria-current", "page");
+              else el.removeAttribute("aria-current");
+            }
+          });
+          window.scrollTo(0, 0);
+        }
+        function goTo(name) {
+          if (views.indexOf(name) === -1) name = "inicio";
+          var hash = name === "inicio" ? location.pathname + location.search : "#" + name;
+          if (("#" + name) !== location.hash && !(name === "inicio" && !location.hash)) history.pushState(null, "", hash);
+          showView(name);
+        }
+        document.querySelectorAll("[data-goto]").forEach(function (el) {
+          el.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            goTo(el.getAttribute("data-goto"));
+          });
+        });
+        function fromHash() { showView((location.hash || "#inicio").slice(1)); }
+        window.addEventListener("popstate", fromHash);
+        if (location.hash) fromHash();
+
+        /* ---------- faixa Janeiro Branco (some sozinha em fevereiro) ---------- */
+        (function () {
+          var r = document.getElementById("jb-ribbon"), now = new Date();
+          if (r && now < new Date(2027, 1, 1)) r.hidden = false;
+        })();
+
+        /* ---------- animação ao rolar ---------- */
+        (function () {
+          var sel = ".view section .kicker, .view .title, .view .lead, .scene, .root-note, .start-row, .move, .step, .offer, .faq details, .soon-row, .banner, .about-grid > *, .quiz-card, .chip-row, .form-grid > *";
+          var els = Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest(".hero"); });
+          els.forEach(function (el) { el.classList.add("reveal"); });
+          // pequeno atraso em cascata para itens irmãos
+          els.forEach(function (el) {
+            var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+            if (/scene|start-row|move|step|offer|soon-row|details/.test(el.className + el.tagName.toLowerCase())) el.style.setProperty("--d", Math.min(sib, 5) * 0.08 + "s");
+          });
+          var all = document.querySelectorAll(".reveal");
+          if (!("IntersectionObserver" in window)) { all.forEach(function (el) { el.classList.add("in"); }); return; }
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          all.forEach(function (el) { io.observe(el); });
+        })();
+
+        /* ---------- WhatsApp de agendamento ---------- */
+        var WHATSAPP_URL = "https://wa.me/message/DV2VJORNOUM4C1";
+        function openWhatsApp(text) {
+          window.open(WHATSAPP_URL, "_blank", "noopener");
+          if (text) copyText(text, "Mensagem copiada. Cole na conversa do WhatsApp e envie.");
+        }
+
+        /* ---------- toast + copiar ---------- */
+        var toastEl = document.getElementById("toast");
+        var toastTimer = null;
+        function toast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3400);
+        }
+        function copyText(text, okMsg) {
+          function done() { toast(okMsg || "Copiado. Agora é só colar na conversa."); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { toast("Não consegui copiar automaticamente. Selecione o texto e copie manualmente."); }
+            document.body.removeChild(ta);
+          }
+        }
+        document.querySelectorAll("[data-copy]").forEach(function (el) {
+          el.addEventListener("click", function () { openWhatsApp(el.getAttribute("data-copy")); });
+        });
+
+        /* ---------- solicitação de sessão ---------- */
+        var lastMsg = "";
+        document.getElementById("btn-montar").addEventListener("click", function () {
+          var nome = document.getElementById("f-nome").value.trim();
+          var tipo = document.getElementById("f-tipo").value;
+          var periodoEl = document.querySelector('input[name="periodo"]:checked');
+          var periodo = periodoEl ? periodoEl.value : "com flexibilidade de horário";
+          var extra = document.getElementById("f-msg").value.trim();
+          var linhas = [];
+          linhas.push("Oi, Kerley! " + (nome ? "Meu nome é " + nome + ". " : "") + "Vim pelo seu aplicativo e quero saber mais sobre " + tipo + ".");
+          linhas.push("Para mim funciona melhor " + periodo + ".");
+          if (extra) linhas.push(extra);
+          linhas.push("Pode me contar como funciona e quais horários você tem? Obrigada!");
+          lastMsg = linhas.join("\n");
+          document.getElementById("msg-text").textContent = lastMsg;
+          var box = document.getElementById("msg-preview");
+          box.classList.add("show");
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        document.getElementById("btn-copiar-msg").addEventListener("click", function () {
+          if (lastMsg) copyText(lastMsg);
+        });
+        document.getElementById("btn-enviar-wa").addEventListener("click", function () {
+          if (lastMsg) copyText(lastMsg, "Mensagem copiada. Cole na conversa do WhatsApp e envie.");
+        });
+
+        /* ---------- quiz ---------- */
+        var QUESTIONS = [
+          { text: "Quando você olha para a sua vida hoje, família, trabalho, rotina, o que mais aparece?", options: [
+            { text: "Vivo no automático, sem parar para olhar para mim.", move: "reconhecer" },
+            { text: "Até paro, mas não consigo ouvir o que eu realmente sinto ou quero.", move: "perceber" },
+            { text: "Eu sei o que quero, mas na hora de escolher por mim, travo, ou sinto culpa.", move: "valorizar" } ] },
+          { text: "Nos últimos meses, qual frase mais combina com você?", options: [
+            { text: "“Eu me deixo por último. Sempre.”", move: "valorizar" },
+            { text: "“Nem sei mais quem eu sou fora dos papéis que eu ocupo.”", move: "reconhecer" },
+            { text: "“Eu sinto um incômodo, mas não sei nomear o que é.”", move: "perceber" } ] },
+          { text: "Quando sobra um tempo só seu, o que acontece?", options: [
+            { text: "Fico inquieta, com a cabeça a mil, sem conseguir me escutar.", move: "perceber" },
+            { text: "Uso esse tempo para resolver coisas dos outros.", move: "valorizar" },
+            { text: "Nem lembro mais do que eu gostava de fazer.", move: "reconhecer" } ] },
+          { text: "Nas suas relações, o que mais se repete?", options: [
+            { text: "Tenho dificuldade de dizer não e de colocar limites sem me explicar demais.", move: "valorizar" },
+            { text: "Percebo que algo me incomoda, mas engulo e deixo passar.", move: "perceber" },
+            { text: "Todo mundo me vê como a forte, então ninguém pergunta como eu estou de verdade.", move: "reconhecer" } ] },
+          { text: "Sobre as suas decisões…", options: [
+            { text: "Muitas foram no piloto automático, seguindo o que esperavam de mim.", move: "reconhecer" },
+            { text: "Escolho o que é melhor para todo mundo, menos para mim.", move: "valorizar" },
+            { text: "Fico em dúvida porque não confio no que eu sinto.", move: "perceber" } ] },
+          { text: "O que você sente quando pensa na próxima fase da sua vida?", options: [
+            { text: "Vontade de mudar, mas sem clareza do que eu realmente quero.", move: "perceber" },
+            { text: "Uma sensação de que a vida que eu construí já não me representa.", move: "reconhecer" },
+            { text: "Medo de parecer egoísta se eu começar a me priorizar.", move: "valorizar" } ] },
+          { text: "No seu corpo e na sua energia…", options: [
+            { text: "Mesmo exausta, continuo me cobrando, como se eu precisasse provar o meu valor.", move: "valorizar" },
+            { text: "Meu corpo dá sinais, mas eu só percebo quando já estou no limite.", move: "perceber" },
+            { text: "Vivo cansada, mas sigo funcionando. Nem paro para reparar.", move: "reconhecer" } ] },
+          { text: "Quando você se compara com quem você era há alguns anos…", options: [
+            { text: "Percebo que fui me afastando, aos poucos, do que me fazia bem.", move: "perceber" },
+            { text: "Sinto que mudei por dentro, mas a minha vida continuou igual por fora.", move: "reconhecer" },
+            { text: "Vejo que conquistei muita coisa, mas raramente me reconheço ou me celebro.", move: "valorizar" } ] },
+          { text: "Se você pudesse pedir uma coisa agora, seria…", options: [
+            { text: "Coragem para me escolher sem culpa.", move: "valorizar" },
+            { text: "Clareza para enxergar a minha história, e onde eu estou de verdade.", move: "reconhecer" },
+            { text: "Espaço para me escutar de novo, sem tanto ruído.", move: "perceber" } ] }
+        ];
+        var RESULTS = {
+          reconhecer: {
+            label: "Reconhecer-se",
+            title: "é hora de se <em>reconhecer</em>",
+            tag: "você não se perdeu, você só parou de se olhar",
+            body: [
+              "Você construiu muita coisa: família, trabalho, uma vida que funciona. Mas, em algum ponto do caminho, você foi ficando tão ocupada em ser tudo para todo mundo que parou de se enxergar. Não é que falte força, sobra. O que falta é um espelho honesto.",
+              "O seu desalinho não está no que você fez de errado. Está entre quem você se tornou por dentro e a vida que continua igual por fora. O primeiro movimento do Elas em Si é esse: olhar para a sua própria história com honestidade e dizer, sem culpa, “é aqui que eu estou”."
+            ],
+            stepTitle: "A linha da sua história",
+            stepBody: "Reserve 15 minutos, pegue uma folha e desenhe uma linha do início da sua vida até hoje. Marque os momentos em que você se sentiu mais você, os momentos em que se sentiu mais distante de si, e no fim da linha escreva: “onde eu estou agora?” Não é para julgar nada do que aparecer. É só para enxergar."
+          },
+          perceber: {
+            label: "Perceber-se",
+            title: "é hora de se <em>perceber</em>",
+            tag: "o que você sente está tentando te dizer alguma coisa",
+            body: [
+              "Você até se olha, mas quando tenta se ouvir, vem o ruído: a cabeça a mil, as demandas dos outros, a dúvida se aquilo que você sente “faz sentido”. Então você engole, deixa passar, e segue. Até o corpo precisar gritar o que você não escutou baixinho.",
+              "O seu desalinho está entre o que você sente e o espaço que você dá para sentir. O segundo movimento do Elas em Si é esse: voltar a perceber, no corpo, nas emoções e nos incômodos pequenos, o que você quer e do que você precisa, antes de chegar no limite."
+            ],
+            stepTitle: "A pausa de três minutos",
+            stepBody: "Três vezes ao dia, ao acordar, no meio do dia e antes de dormir, pare por três minutos e complete: “Agora eu estou me sentindo…”, “O meu corpo está…”, “Do que eu preciso neste momento é…”. Sem corrigir, sem achar bonito ou feio. Perceber-se é um treino, e ele começa com três minutos de honestidade por vez."
+          },
+          valorizar: {
+            label: "Valorizar-se",
+            title: "é hora de se <em>valorizar</em>",
+            tag: "se escolher não é egoísmo, é coerência",
+            body: [
+              "Você sabe quem é e percebe o que sente. O seu ponto é outro: na hora de transformar isso em escolha, aparece a culpa. Você se deixa por último, diz sim querendo dizer não, e raramente se reconhece por tudo o que já construiu.",
+              "O seu desalinho está entre o valor que você tem e o lugar que você se dá na própria vida. O terceiro movimento do Elas em Si é esse: se valorizar na prática, colocar limites, decidir a partir de si e sustentar isso sem precisar se justificar o tempo todo."
+            ],
+            stepTitle: "Um não pequeno, com as palavras exatas",
+            stepBody: "Nos próximos dias, escolha um pedido pequeno, só um, e responda com calma, sem se explicar demais: “Eu queria muito te ajudar, mas dessa vez eu não vou conseguir. Espero que você entenda.” E pare aí. Sem lista de motivos, sem pedir desculpas três vezes. Depois, repare: o mundo continuou, e você se escolheu um pouquinho mais."
+          }
+        };
+        var MOVE_ORDER = ["reconhecer", "perceber", "valorizar"];
+        var answers = [], current = 0, resultKey = null, resultScores = null;
+
+        var elIntro = document.getElementById("quiz-intro");
+        var elPlay = document.getElementById("quiz-play");
+        var elResult = document.getElementById("quiz-result");
+
+        function quizShow(which) {
+          elIntro.hidden = which !== "intro";
+          elPlay.hidden = which !== "play";
+          elResult.hidden = which !== "result";
+        }
+        function renderQuestion() {
+          var q = QUESTIONS[current];
+          document.getElementById("q-step").textContent = "Pergunta " + (current + 1);
+          document.getElementById("q-count").textContent = (current + 1) + " de " + QUESTIONS.length;
+          document.getElementById("q-bar").style.width = Math.round((current / QUESTIONS.length) * 100) + "%";
+          document.getElementById("q-text").textContent = q.text;
+          document.getElementById("q-back").style.visibility = current === 0 ? "hidden" : "visible";
+          var box = document.getElementById("q-options");
+          box.innerHTML = "";
+          q.options.forEach(function (opt, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option" + (answers[current] === opt.move ? " selected" : "");
+            var letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = "ABC".charAt(idx);
+            var label = document.createElement("span");
+            label.textContent = opt.text;
+            btn.appendChild(letter);
+            btn.appendChild(label);
+            btn.addEventListener("click", function () {
+              box.querySelectorAll(".option").forEach(function (b) { b.disabled = true; });
+              btn.classList.add("selected");
+              answers[current] = opt.move;
+              setTimeout(function () {
+                current++;
+                if (current < QUESTIONS.length) renderQuestion();
+                else renderResult();
+              }, 300);
+            });
+            box.appendChild(btn);
+          });
+        }
+        function renderResult() {
+          resultScores = { reconhecer: 0, perceber: 0, valorizar: 0 };
+          answers.forEach(function (m) { if (m) resultScores[m]++; });
+          resultKey = MOVE_ORDER[0];
+          MOVE_ORDER.forEach(function (k) { if (resultScores[k] > resultScores[resultKey]) resultKey = k; });
+          var r = RESULTS[resultKey];
+          document.getElementById("r-title").innerHTML = r.title;
+          document.getElementById("r-tag").textContent = r.tag;
+          var body = document.getElementById("r-body");
+          body.innerHTML = "";
+          r.body.forEach(function (p) {
+            var el = document.createElement("p");
+            el.textContent = p;
+            body.appendChild(el);
+          });
+          var bars = document.getElementById("r-bars");
+          bars.innerHTML = "";
+          MOVE_ORDER.forEach(function (k) {
+            var row = document.createElement("div");
+            row.className = "bar-row" + (k === resultKey ? " win" : "");
+            var name = document.createElement("span");
+            name.textContent = RESULTS[k].label;
+            var track = document.createElement("span");
+            track.className = "bar-track";
+            var fill = document.createElement("i");
+            fill.style.width = Math.round((resultScores[k] / QUESTIONS.length) * 100) + "%";
+            track.appendChild(fill);
+            var num = document.createElement("span");
+            num.textContent = resultScores[k] + "/9";
+            row.appendChild(name); row.appendChild(track); row.appendChild(num);
+            bars.appendChild(row);
+          });
+          document.getElementById("r-step-title").textContent = r.stepTitle;
+          document.getElementById("r-step-body").textContent = r.stepBody;
+          quizShow("result");
+          window.scrollTo(0, 0);
+        }
+        document.getElementById("quiz-start").addEventListener("click", function () {
+          answers = []; current = 0;
+          quizShow("play");
+          renderQuestion();
+        });
+        document.getElementById("q-back").addEventListener("click", function () {
+          if (current > 0) { current--; renderQuestion(); }
+        });
+        document.getElementById("r-redo").addEventListener("click", function () {
+          answers = []; current = 0;
+          quizShow("intro");
+          window.scrollTo(0, 0);
+        });
+        document.getElementById("r-copy").addEventListener("click", function () {
+          if (!resultKey) return;
+          var r = RESULTS[resultKey];
+          copyText(
+            "Fiz o Quiz Elas em Si da Kerley Cristina e o meu momento é: " + r.label + " (" + r.tag + "). " +
+            "Reconhecer-se " + resultScores.reconhecer + "/9, Perceber-se " + resultScores.perceber + "/9, Valorizar-se " + resultScores.valorizar + "/9. " +
+            "Meu primeiro passo: " + r.stepTitle + ".",
+            "Resultado copiado. Compartilhe onde quiser."
+          );
+        });
+
+        /* ---------- trilha de 7 dias ---------- */
+        var DAYS = [
+          { title: "Onde eu estou", prompt: "Sem julgar e sem enfeitar: como está a sua vida hoje? Escreva o que funciona, o que pesa e o que você sente que já não cabe mais. É daqui que a gente parte." },
+          { title: "A minha história", prompt: "Desenhe a linha da sua história até hoje. Marque os momentos em que você se sentiu mais você e os momentos em que se sentiu mais distante de si. O que essa linha te mostra?" },
+          { title: "O que eu sinto", prompt: "Complete sem pensar demais: “Ultimamente, eu tenho me sentido…”. Depois: “O que eu não tenho dito em voz alta é…”. Deixe vir do jeito que vier." },
+          { title: "O meu corpo", prompt: "Feche os olhos por um minuto e escute o corpo: onde está a tensão, onde está o cansaço, do que ele está pedindo mais? Escreva o que ele te contou." },
+          { title: "O que eu quero", prompt: "Se ninguém fosse julgar e nada precisasse fazer sentido para os outros, o que você quer para a próxima fase da sua vida? Escreva em primeira pessoa, no presente." },
+          { title: "Limites sem culpa", prompt: "Qual é um “sim” recente que você queria ter dito “não”? Escreva como seria responder com calma, em uma frase curta, sem se explicar demais." },
+          { title: "Meu próximo passo", prompt: "Olhando para os seis dias anteriores: qual é o menor passo possível, ainda esta semana, na direção de quem você se tornou? Escreva o passo, o dia e a hora." }
+        ];
+        var STORE_KEY = "kerley-trilha-7-dias";
+        var dayState = DAYS.map(function () { return { done: false, text: "" }; });
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+          if (saved && saved.length === DAYS.length) dayState = saved.map(function (s) { return { done: !!s.done, text: String(s.text || "") }; });
+        } catch (e) {}
+        function saveDays() { try { localStorage.setItem(STORE_KEY, JSON.stringify(dayState)); } catch (e) {} }
+        var currentDay = 0;
+        var daysBox = document.getElementById("days");
+        var dayBtns = [];
+        DAYS.forEach(function (d, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "day-btn";
+          b.textContent = String(i + 1);
+          b.setAttribute("aria-label", "Dia " + (i + 1) + ": " + d.title);
+          b.addEventListener("click", function () { selectDay(i); });
+          daysBox.appendChild(b);
+          dayBtns.push(b);
+        });
+        var daysReady = false;
+        function selectDay(i) {
+          if (daysReady) dayState[currentDay].text = document.getElementById("day-text").value;
+          daysReady = true;
+          currentDay = i;
+          dayBtns.forEach(function (b, j) {
+            b.setAttribute("aria-pressed", j === i ? "true" : "false");
+            b.classList.toggle("done", dayState[j].done);
+          });
+          document.getElementById("day-kicker").textContent = "Dia " + (i + 1) + " de 7";
+          document.getElementById("day-title").textContent = DAYS[i].title;
+          document.getElementById("day-prompt").textContent = DAYS[i].prompt;
+          document.getElementById("day-text").value = dayState[i].text;
+          document.getElementById("day-done").textContent = dayState[i].done ? "Dia concluído ✓" : "Concluir este dia";
+          updateDayProgress();
+        }
+        function updateDayProgress() {
+          var n = dayState.filter(function (s) { return s.done; }).length;
+          document.getElementById("day-progress").textContent =
+            n === 0 ? "Nenhum dia concluído ainda. Comece pelo dia 1, sem pressa." :
+            n === 7 ? "Trilha completa. Você voltou a si, um dia de cada vez." :
+            n + " de 7 dias concluídos. Continue no seu ritmo.";
+        }
+        document.getElementById("day-done").addEventListener("click", function () {
+          dayState[currentDay].text = document.getElementById("day-text").value;
+          dayState[currentDay].done = !dayState[currentDay].done;
+          saveDays();
+          selectDay(currentDay);
+          if (dayState[currentDay].done) toast("Dia " + (currentDay + 1) + " concluído. Respire, você está voltando a si.");
+        });
+        document.getElementById("day-text").addEventListener("input", function () {
+          dayState[currentDay].text = this.value;
+          saveDays();
+        });
+        var firstOpen = 0;
+        for (var k = 0; k < dayState.length; k++) { if (!dayState[k].done) { firstOpen = k; break; } }
+        selectDay(firstOpen);
+
+        /* ---------- newsletter ---------- */
+        document.getElementById("news-send").addEventListener("click", function () {
+          var q = document.getElementById("news-q").value.trim();
+          if (!q) { toast("Escreva a sua pergunta primeiro, com as suas palavras."); return; }
+          openWhatsApp("Oi, Kerley! Tenho uma pergunta para a newsletter Pergunte à Kerley:\n\n" + q);
+        });
+      })();
+    </script>
+  </body>
+</html>
